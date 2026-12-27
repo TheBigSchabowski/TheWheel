@@ -1,0 +1,10 @@
+<resources>
+    <style name="Theme.Gluecksrad" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/parchment_bg</item>
+        <item name="android:statusBarColor">@color/parchment_bg</item>
+        <item name="android:navigationBarColor">@color/parchment_bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+    <color name="parchment_bg">#F4EDDC</color>
+</resources>
