@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Glücksrad">
+  <meta name="theme-color" id="meta-theme-color" content="#F4EDDC">
+  <meta name="description" content="Interaktives 8-Felder-Glücksrad mit 3 Themen und frei anpassbaren Texten">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+  <link rel="icon" type="image/png" href="./assets/icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <title>The Wheel (Glücksrad)</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main id="stage" aria-label="Glücksrad">
+    <div id="card-layer" class="card-layer">
+      <img id="bg-image" class="layer-bg" alt="" draggable="false">
+      <div id="disc-outer" class="disc-outer">
+        <div id="disc-inner" class="disc-inner">
+          <img id="disc-image" class="layer-disc" alt="Glücksrad" draggable="false">
+          <canvas id="labels-canvas" class="labels-canvas"></canvas>
+        </div>
+      </div>
+      <img id="pointer-image" class="layer-pointer" alt="" draggable="false">
+    </div>
+
+    <div id="initial-hint" class="hint-pill bottom-safe">
+      Zum Drehen wischen · 3× tippen für Edit
+    </div>
+
+    <section id="result-banner" class="result-banner bottom-safe hidden" aria-live="polite">
+      <div id="result-card" class="result-card">
+        <div class="result-card-inner">
+          <div class="result-kicker">AUSGEWÄHLT</div>
+          <div id="result-title" class="result-title"></div>
+          <div id="result-subtitle" class="result-subtitle hidden"></div>
+          <div class="result-actions">
+            <button id="btn-spin-again" type="button" class="result-btn result-btn-primary">Nochmal drehen</button>
+            <button id="btn-result-ok" type="button" class="result-btn result-btn-secondary">OK</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <header id="edit-topbar" class="edit-topbar top-safe hidden" role="toolbar" aria-label="Bearbeitungsmodus">
+      <div class="edit-topbar-inner">
+        <div class="theme-switcher">
+          <button id="btn-prev-theme" type="button" class="icon-circle-btn" aria-label="Vorheriges Thema">‹</button>
+          <div class="theme-meta">
+            <div id="theme-name" class="theme-name"></div>
+            <div id="theme-dots" class="theme-dots" aria-hidden="true"></div>
+          </div>
+          <button id="btn-next-theme" type="button" class="icon-circle-btn" aria-label="Nächstes Thema">›</button>
+        </div>
+        <button id="btn-reset-all" type="button" class="bar-btn bar-btn-outline">Reset</button>
+        <button id="btn-edit-done" type="button" class="bar-btn bar-btn-primary">Fertig</button>
+      </div>
+    </header>
+
+    <footer id="edit-bottombar" class="edit-bottombar bottom-safe hidden">
+      <div class="edit-toggles">
+        <button id="btn-toggle-sound" type="button" class="toggle-block" aria-pressed="true">
+          <svg id="icon-sound" class="toggle-icon" viewBox="0 0 24 24" aria-hidden="true"></svg>
+          <span class="toggle-label">Ton</span>
+          <span id="badge-sound" class="toggle-badge">An</span>
+        </button>
+        <button id="btn-toggle-caption" type="button" class="toggle-block" aria-pressed="false">
+          <svg id="icon-caption" class="toggle-icon" viewBox="0 0 24 24" aria-hidden="true"></svg>
+          <span class="toggle-label">Caption</span>
+          <span id="badge-caption" class="toggle-badge">Aus</span>
+        </button>
+      </div>
+      <div class="hint-pill hint-pill-edit">
+        Feld antippen zum Bearbeiten · Wischen für anderen Stil
+      </div>
+    </footer>
+  </main>
+
+  <div id="edit-dialog-backdrop" class="dialog-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="edit-dialog-title">
+    <div class="dialog-box">
+      <h2 id="edit-dialog-title" class="dialog-title">Feld 1 bearbeiten</h2>
+      <textarea id="edit-dialog-input" class="dialog-textarea" rows="3" placeholder="Text eingeben..."></textarea>
+      <p class="dialog-helper">Zeilenumbruch für mehrere Zeilen</p>
+      <div class="dialog-actions">
+        <div class="dialog-actions-left">
+          <button id="btn-dialog-default" type="button" class="dialog-btn">Standard</button>
+          <button id="btn-dialog-cancel" type="button" class="dialog-btn">Abbrechen</button>
+        </div>
+        <button id="btn-dialog-save" type="button" class="dialog-btn dialog-btn-accent">Speichern</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="reset-dialog-backdrop" class="dialog-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="reset-dialog-title">
+    <div class="dialog-box">
+      <h2 id="reset-dialog-title" class="dialog-title">Alle Texte zurücksetzen?</h2>
+      <p class="dialog-body">Alle 8 Felder werden auf die ursprünglichen Standardtexte zurückgesetzt.</p>
+      <div class="dialog-actions dialog-actions-end">
+        <button id="btn-reset-cancel" type="button" class="dialog-btn">Abbrechen</button>
+        <button id="btn-reset-confirm" type="button" class="dialog-btn dialog-btn-accent">Zurücksetzen</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./physics.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

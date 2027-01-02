@@ -1,0 +1,19 @@
+{
+  "name": "The Wheel (Glücksrad)",
+  "short_name": "Glücksrad",
+  "description": "Interaktives 8-Felder-Glücksrad mit 3 Themen und frei anpassbaren Texten",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4EDDC",
+  "theme_color": "#F4EDDC",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
